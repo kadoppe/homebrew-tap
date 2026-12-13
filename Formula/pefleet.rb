@@ -2,31 +2,39 @@
 class Pefleet < Formula
   desc "Drive parallel coding agents from a queue of goals"
   homepage "https://github.com/kadoppe/pefleet"
-  version "0.6.0"
+  version "0.7.0"
   license "MIT"
 
   # The extensions need it. macOS has had one since Sequoia.
   uses_from_macos "jq", since: :sequoia
 
   on_macos do
+    # Stops `brew install --force` on an Intel Mac, which ignores disable!
+    depends_on arch: :arm64
+
     on_arm do
       url "https://github.com/kadoppe/pefleet/releases/download/v#{version}/pefleet-#{version}-aarch64-apple-darwin.tar.gz"
-      sha256 "73a852d3d10c692b515dee6bc5351d2340c5ded792232c0cb17e0a143ebb300a"
+      sha256 "02f01af795685d9738c39d7f476d3326b10315678be1b0a2617dc99ed3612bf6"
     end
     on_intel do
-      url "https://github.com/kadoppe/pefleet/releases/download/v#{version}/pefleet-#{version}-x86_64-apple-darwin.tar.gz"
-      sha256 "5b26db0af13edbef555959c95139fecd020caf33e67861e3d02784783251d5a0"
+      # There is no archive for Intel Macs. This is the one for the others, because Homebrew cannot read a formula
+      # that has no url.
+      url "https://github.com/kadoppe/pefleet/releases/download/v#{version}/pefleet-#{version}-aarch64-apple-darwin.tar.gz"
+      sha256 "02f01af795685d9738c39d7f476d3326b10315678be1b0a2617dc99ed3612bf6"
+      # Ends the installation before any download. `brew upgrade` skips a disabled formula.
+      disable! date:    "2026-12-13",
+               because: "has no archive for Intel Macs after 0.6.0 (how to build it: https://github.com/kadoppe/pefleet#install)"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/kadoppe/pefleet/releases/download/v#{version}/pefleet-#{version}-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "2fbdf5ba0486a2fffa0d4a7610ca7c2c2177e5fd635d7470f1dbb8a1fa6a8d1d"
+      sha256 "ea2a3842aabf444cd7c31bccaa2ba54c994d056a8e0f99ea21899cedd6aa3c67"
     end
     on_intel do
       url "https://github.com/kadoppe/pefleet/releases/download/v#{version}/pefleet-#{version}-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "591ef4a0d469d145311804cd462aff746704aba26b13679805b5da5a75d50d6b"
+      sha256 "22f1a2527cae51b5dfbfe1129d6e0ea478f99140083af52b2de882a4dc69a6c0"
     end
   end
 
