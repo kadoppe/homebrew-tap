@@ -2,7 +2,7 @@
 class Pefleet < Formula
   desc "Drive parallel coding agents from a queue of goals"
   homepage "https://github.com/kadoppe/pefleet"
-  version "0.9.0"
+  version "0.10.0"
   license "MIT"
 
   # The extensions need it. macOS has had one since Sequoia.
@@ -14,13 +14,13 @@ class Pefleet < Formula
 
     on_arm do
       url "https://github.com/kadoppe/pefleet/releases/download/v#{version}/pefleet-#{version}-aarch64-apple-darwin.tar.gz"
-      sha256 "8ad3ae5bb95c0b94abe9d676fae701947ae779a2b49810f2eb654ee2a631a23d"
+      sha256 "cfa4bab621b4845e22864b3910065606928856a7ac620877eda04ecceab5d3a4"
     end
     on_intel do
       # There is no archive for Intel Macs. This is the one for the others, because Homebrew cannot read a formula
       # that has no url.
       url "https://github.com/kadoppe/pefleet/releases/download/v#{version}/pefleet-#{version}-aarch64-apple-darwin.tar.gz"
-      sha256 "8ad3ae5bb95c0b94abe9d676fae701947ae779a2b49810f2eb654ee2a631a23d"
+      sha256 "cfa4bab621b4845e22864b3910065606928856a7ac620877eda04ecceab5d3a4"
       # Ends the installation before any download. `brew upgrade` skips a disabled formula.
       disable! date:    "2026-12-13",
                because: "has no archive for Intel Macs after 0.6.0 (how to build it: https://github.com/kadoppe/pefleet#install)"
@@ -30,11 +30,11 @@ class Pefleet < Formula
   on_linux do
     on_arm do
       url "https://github.com/kadoppe/pefleet/releases/download/v#{version}/pefleet-#{version}-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "358e069c54ed16073e256af0488f21f3fb7174e01139fe686f7245a5615c878a"
+      sha256 "3c3c1a59773f47096ee245b245f94fb750cff3fe406f2357287fdb916d931444"
     end
     on_intel do
       url "https://github.com/kadoppe/pefleet/releases/download/v#{version}/pefleet-#{version}-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "528284a4d718512c812ceb686ebe715bceb3446284d479b129265e2f8b24aaf7"
+      sha256 "2caeeb6232a1f79bdf06f6456eeae704296edcf70ac8108d2c90ed2ef0df18dc"
     end
   end
 
