@@ -2,11 +2,8 @@
 class Pefleet < Formula
   desc "Drive parallel coding agents from a queue of goals"
   homepage "https://github.com/kadoppe/pefleet"
-  version "0.16.0"
+  version "0.17.0"
   license "MIT"
-
-  # The extensions need it. macOS has had one since Sequoia.
-  uses_from_macos "jq", since: :sequoia
 
   on_macos do
     # Stops `brew install --force` on an Intel Mac, which ignores disable!
@@ -14,13 +11,13 @@ class Pefleet < Formula
 
     on_arm do
       url "https://github.com/kadoppe/pefleet/releases/download/v#{version}/pefleet-#{version}-aarch64-apple-darwin.tar.gz"
-      sha256 "8f9f51ab624473bd4e8b81c3f6d59904f35e1c185e49f9a0dfe18cb3bc470c99"
+      sha256 "d5569f2638f841439ce694f1a9b084b9ed07b43db328b0dcdf2d79cd6b9e727f"
     end
     on_intel do
       # There is no archive for Intel Macs. This is the one for the others, because Homebrew cannot read a formula
       # that has no url.
       url "https://github.com/kadoppe/pefleet/releases/download/v#{version}/pefleet-#{version}-aarch64-apple-darwin.tar.gz"
-      sha256 "8f9f51ab624473bd4e8b81c3f6d59904f35e1c185e49f9a0dfe18cb3bc470c99"
+      sha256 "d5569f2638f841439ce694f1a9b084b9ed07b43db328b0dcdf2d79cd6b9e727f"
       # Ends the installation before any download. `brew upgrade` skips a disabled formula.
       disable! date:    "2026-12-13",
                because: "has no archive for Intel Macs after 0.6.0 (how to build it: https://github.com/kadoppe/pefleet#install)"
@@ -30,11 +27,11 @@ class Pefleet < Formula
   on_linux do
     on_arm do
       url "https://github.com/kadoppe/pefleet/releases/download/v#{version}/pefleet-#{version}-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "9c2cabe93b91fc8b43d628e3883123b56bd6c40e5efb0187412c28554faff8e0"
+      sha256 "ed6ba3142b3175cad653f8faa5b9389bec5eee51bda7f408eb729373ff12be2a"
     end
     on_intel do
       url "https://github.com/kadoppe/pefleet/releases/download/v#{version}/pefleet-#{version}-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "0dd4f4ca687dfc176e5a59ea0d78453f17599fbee4f1af6c4576536040fc2f46"
+      sha256 "7951d0e6ec9b238835068b25a6c0dda68ef3d9e4061f331c9138a33be82e6dda"
     end
   end
 
